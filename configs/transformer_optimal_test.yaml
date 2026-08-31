@@ -1,0 +1,31 @@
+eval:
+  fusion_weights:
+    max: 0.05
+    mean: 0.2
+    topk: 0.4
+  min_consecutive_enter: 1
+  min_consecutive_exit: 1
+  threshold: 0.5
+  topk_percent: 0.1
+  video_threshold: 0.55
+  window_threshold_enter: 0.65
+  window_threshold_exit: 0.45
+extract:
+  min_box_area: 800
+  sample_fps: 6
+  yolo_conf: 0.5
+paths:
+  output_root: outputs
+  videos_dir: ../data_external/datasets/UCF_Crimes/Videos
+seed: 42
+train:
+  batch_size: 32
+  d_model: 256
+  dim_feedforward: 1024
+  dropout: 0.2
+  early_stopping_patience: 15
+  epochs: 150
+  learning_rate: 0.0005
+  nhead: 8
+  num_layers: 4
+  weight_decay: 0.0001

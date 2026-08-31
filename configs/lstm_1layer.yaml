@@ -1,0 +1,55 @@
+seed: 42
+
+paths:
+  ucf_root: "../data_external/datasets/UCF_Crimes"
+  shoplifting_dir: "../data_external/datasets/UCF_Crimes/Videos/Shoplifting"
+  normal_dir: "../data_external/datasets/UCF_Crimes/Videos/Training_Normal_Videos_Anomaly"
+  output_root: "outputs"
+
+manifest:
+  normal_to_anomaly_ratio: 6.0
+  max_anomaly_videos: 0
+  max_normal_videos: 0
+  train_ratio: 0.7
+  val_ratio: 0.15
+
+extract:
+  sample_fps: 6
+  yolo_model: "../data_external/models/yolov8n.pt"
+  yolo_conf: 0.5
+  person_class_id: 0
+  min_box_area: 800
+  image_size: 224
+  max_frames_per_video: 5000
+
+train:
+  seq_len: 16
+  batch_size: 64
+  hidden_size: 256
+  num_layers: 1
+  dropout: 0.3
+  learning_rate: 0.001
+  epochs: 30
+  weight_decay: 0.0001
+  num_workers: 0
+  lr_patience: 5
+  early_stopping_patience: 8
+
+eval:
+  threshold: 0.70
+  smoothing_window: 5
+  topk_percent: 0.25
+  score_aggregation: "fused"
+  fusion_weights:
+    topk: 0.50
+    mean: 0.375
+    max: 0.125
+  window_threshold_enter: 0.65
+  window_threshold_exit: 0.45
+  min_consecutive_enter: 1
+  min_consecutive_exit: 1
+  video_threshold: 0.65
+  calibration_metric: "f2"
+  calibration_beta: 2.0
+  calibration_target_recall: 0.75
+  calibration_minimize_fp: true

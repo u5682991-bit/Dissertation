@@ -1,0 +1,58 @@
+# Transformer 异常检测模型配置文件
+# 用于 train_transformer.py 和 predict_transformer.py
+
+seed: 42
+
+paths:
+  # 注意：output_root指向LSTM的共享输出目录（用于读取特征）
+  # 但Transformer的结果会保存在 outputs/transformer/ 下
+  output_root: outputs
+  videos_dir: ../data_external/datasets/UCF_Crimes/Videos
+
+extract:
+  yolo_conf: 0.5
+  sample_fps: 6
+  min_box_area: 800
+
+train:
+  # Transformer特化参数
+  batch_size: 32
+  
+  # Transformer架构参数
+  d_model: 256           # 内部维度
+  nhead: 8               # 多头注意力头数
+  num_layers: 4          # Transformer编码层数
+  dim_feedforward: 1024  # 前向网络维度
+  dropout: 0.2
+  
+  # 优化器参数
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  
+  # 训练参数
+  epochs: 150
+  early_stopping_patience: 15
+
+eval:
+  # 融合池化权重（通过Grid Search或手动调整）
+  fusion_weights:
+    topk: 0.50
+    mean: 0.375
+    max: 0.125
+  
+  # Top-K池化的k百分比
+  topk_percent: 0.1
+  
+  # 双阈值迟滞（帧级）
+  window_threshold_enter: 0.65   # 进入异常的阈值
+  window_threshold_exit: 0.45    # 退出异常的阈值
+  
+  # 连续性约束
+  min_consecutive_enter: 1       # 最少连续异常帧数
+  min_consecutive_exit: 1        # 最少连续正常帧数
+  
+  # 视频级阈值
+  video_threshold: 0.65
+  
+  # 推理时的阈值（用于评估）
+  threshold: 0.5
